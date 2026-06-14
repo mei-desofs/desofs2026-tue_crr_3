@@ -43,7 +43,7 @@ builder.Services.AddAuthentication(options =>
     options.DefaultChallengeScheme = "Bearer";
 }).AddJwtBearer(options =>
 {
-    options.RequireHttpsMetadata = false;
+    options.RequireHttpsMetadata = !builder.Environment.IsDevelopment();
 });
 
 builder.Services.AddAuthorization(opts =>
@@ -84,14 +84,18 @@ app.UseSecurityHeaders(policyCollection);
 
 if (app.Environment.IsDevelopment() || app.Environment.IsEnvironment("CI"))
 {
-    app.UseDeveloperExceptionPage();
-
     app.MapOpenApi();
 
     app.UseSwaggerUI(options =>
     {
         options.SwaggerEndpoint("/openapi/v1.json", "Tea Shop API v1");
     });
+}
+
+// Only in local dev: stack traces leak error details (ZAP rule 90022) in other environments.
+if (app.Environment.IsDevelopment())
+{
+    app.UseDeveloperExceptionPage();
 }
 else
 {
@@ -106,11 +110,10 @@ if (app.Environment.IsProduction())
 
 
 
-app.UseRateLimiter();
-
 app.UseAuthentication();
-app.UseInfrastructureMiddleware();
+app.UseInfrastructureMiddleware();  // IAMMiddleware sets ctx.User claims here
 app.UseAuthorization();
+app.UseRateLimiter();               // must run after auth so ReportPolicy can partition by user ID
 
 app.MapControllers();
 
