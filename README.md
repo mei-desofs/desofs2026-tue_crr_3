@@ -51,7 +51,7 @@ dotnet run --project TeaShop
 dotnet test TeaShop.Test/TeaShop.Test.csproj
 ```
 
-All 234 tests should pass. The suite includes unit tests, domain tests, and integration tests.
+All 245 tests should pass. The suite includes unit tests, domain tests, and integration tests.
 
 ---
 
@@ -186,7 +186,7 @@ A Software Bill of Materials is generated automatically on every push and PR by 
 
 Tests run as part of the CI pipeline. Coverage is collected with `dotnet-coverage` and reported to SonarCloud.
 
-**Current totals: 234 tests, 0 failures.**
+**Current totals: 245 tests, 0 failures.**
 
 | Category                  | Location                                                                                                                |
 |---------------------------|-------------------------------------------------------------------------------------------------------------------------|
