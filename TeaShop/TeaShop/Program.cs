@@ -92,7 +92,6 @@ if (app.Environment.IsDevelopment() || app.Environment.IsEnvironment("CI"))
     });
 }
 
-// Only in local dev: stack traces leak error details (ZAP rule 90022) in other environments.
 if (app.Environment.IsDevelopment())
 {
     app.UseDeveloperExceptionPage();
@@ -111,9 +110,9 @@ if (app.Environment.IsProduction())
 
 
 app.UseAuthentication();
-app.UseInfrastructureMiddleware();  // IAMMiddleware sets ctx.User claims here
+app.UseInfrastructureMiddleware();  
 app.UseAuthorization();
-app.UseRateLimiter();               // must run after auth so ReportPolicy can partition by user ID
+app.UseRateLimiter();               
 
 app.MapControllers();
 
